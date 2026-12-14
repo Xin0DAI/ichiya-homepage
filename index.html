@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一家しゃぶしゃぶ。錦店・丸の内店。厳選された食材と、心を込めたおもてなし。">
+  <meta name="theme-color" content="#171b18">
+  <title>一家しゃぶしゃぶ｜錦店・丸の内店</title>
+  <style>
+    :root {
+      --ink: #171b18; --ink2: #202720; --paper: #f4f0e7;
+      --gold: #c5a66b; --gold-light: #e4d2a8; --muted: #bcb8ad;
+      --line: rgba(197,166,107,.35); --serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
+      --sans: "Noto Sans JP", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--ink); color: var(--paper); font-family: var(--sans); line-height: 1.8; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 44px)); margin: auto; }
+    .header { position: absolute; z-index: 5; top: 0; left: 0; width: 100%; border-bottom: 1px solid rgba(255,255,255,.16); }
+    .nav { min-height: 86px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: var(--gold-light); font: 30px var(--serif); letter-spacing: .18em; line-height: 1.15; }
+    .brand small { display: block; margin-top: 5px; color: #e6dfd0; font: 9px var(--sans); letter-spacing: .28em; }
+    .navlinks { display: flex; gap: 26px; align-items: center; font-size: 12px; letter-spacing: .12em; }
+    .navlinks a:hover { color: var(--gold-light); }
+    .nav-cta, .btn { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--gold); color: var(--gold-light); padding: 11px 22px; letter-spacing: .12em; font-size: 12px; transition: .2s; }
+    .nav-cta:hover, .btn:hover { background: var(--gold); color: var(--ink); }
+    .menu-toggle { display:none; border:1px solid var(--line); background:transparent; color:var(--paper); padding:8px 12px; }
+    .hero { min-height: 760px; display: grid; place-items: center; text-align: center; position: relative; overflow: hidden;
+      background: linear-gradient(90deg, rgba(13,17,14,.83), rgba(13,17,14,.48), rgba(13,17,14,.78)),
+      url("https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=2200&q=85") center/cover; }
+    .hero:after { content:""; position:absolute; inset:18px; border:1px solid rgba(228,210,168,.25); pointer-events:none; }
+    .hero-inner { position:relative; z-index:1; padding:150px 20px 90px; }
+    .eyebrow { color:var(--gold-light); letter-spacing:.32em; font-size:11px; }
+    h1 { margin:22px 0 18px; font: clamp(34px, 6vw, 66px)/1.55 var(--serif); font-weight:400; letter-spacing:.14em; }
+    .hero p { color:#e1ded5; font-size:14px; letter-spacing:.12em; }
+    .hero-actions { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:34px; }
+    .section { padding:105px 0; }
+    .section-light { background:var(--paper); color:var(--ink); }
+    .section-head { text-align:center; margin-bottom:52px; }
+    .section-head .eyebrow { color:#927443; }
+    h2 { margin:8px 0 12px; font: clamp(27px,4vw,39px) var(--serif); font-weight:400; letter-spacing:.12em; }
+    .lead { color:#77756e; font-size:13px; }
+    .story-grid { display:grid; grid-template-columns:1fr 1fr; gap:58px; align-items:center; }
+    .photo { min-height:390px; background-position:center; background-size:cover; }
+    .photo-one { background-image:url("https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=1200&q=85"); }
+    .photo-two { background-image:url("https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=85"); }
+    .copy h3 { font:27px var(--serif); font-weight:400; letter-spacing:.1em; }
+    .copy p { color:#c9c5bb; font-size:14px; }
+    .section-light .copy p { color:#6f6b62; }
+    .feature-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .feature { padding:30px 24px; border:1px solid var(--line); text-align:center; }
+    .feature .num { color:var(--gold); font:28px var(--serif); }
+    .feature h3 { font:20px var(--serif); font-weight:400; }
+    .feature p { color:var(--muted); font-size:12px; }
+    .section-light .feature p { color:#77756e; }
+    .stores { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .store { border:1px solid var(--line); background:#1d241e; }
+    .store-photo { height:230px; background-position:center; background-size:cover; }
+    .store:nth-child(1) .store-photo { background-image:url("https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1200&q=85"); }
+    .store:nth-child(2) .store-photo { background-image:url("https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=1200&q=85"); }
+    .store-body { padding:27px; }
+    .store h3 { margin:0 0 12px; color:var(--gold-light); font:26px var(--serif); font-weight:400; }
+    .store-body p { color:var(--muted); font-size:12px; margin:5px 0; }
+    .store-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+    .store-actions .btn { padding:9px 14px; }
+    .reservation { text-align:center; background:linear-gradient(rgba(12,16,13,.86),rgba(12,16,13,.9)),url("https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1800&q=85") center/cover; }
+    .reservation p { color:#d2cec4; font-size:13px; }
+    .reservation .btn { margin:8px; min-width:155px; }
+    footer { padding:40px 0; text-align:center; border-top:1px solid var(--line); color:#aaa69c; font-size:11px; letter-spacing:.08em; }
+    footer .brand { margin-bottom:16px; }
+    .note { margin-top:22px; padding:14px 16px; background:rgba(197,166,107,.1); border-left:2px solid var(--gold); color:#d7d0c1; font-size:12px; }
+    @media(max-width:760px) {
+      .nav { min-height:72px; } .navlinks { display:none; position:absolute; top:72px; left:0; right:0; padding:22px; background:#171b18; flex-direction:column; align-items:stretch; gap:15px; }
+      .navlinks.open { display:flex; } .nav-cta { text-align:center; } .menu-toggle { display:block; }
+      .hero { min-height:690px; } .story-grid,.stores { grid-template-columns:1fr; gap:28px; }
+      .section { padding:75px 0; } .photo { min-height:280px; } .feature-grid { grid-template-columns:1fr; }
+      .section-head { margin-bottom:35px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 公開前に「電話番号・住所・予約URL・営業時間」を実際の情報へ変更してください -->
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="#top">一家<small>SHABU SHABU</small></a>
+      <button class="menu-toggle" aria-label="メニューを開く" onclick="document.querySelector('.navlinks').classList.toggle('open')">MENU</button>
+      <nav class="navlinks">
+        <a href="#concept">こだわり</a><a href="#menu">お品書き</a><a href="#stores">店舗案内</a><a href="#reservation">ご予約</a>
+        <a class="nav-cta" href="#stores">店舗を選んで予約</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">NISHIKI / MARUNOUCHI</div>
+        <h1>和の趣と、<br>至福のしゃぶしゃぶ。</h1>
+        <p>厳選された食材と、心を込めたおもてなし。</p>
+        <div class="hero-actions">
+          <a class="btn" href="#stores">店舗・ご予約</a>
+          <a class="btn" href="#concept">一家のこだわり</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="concept">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">OUR PHILOSOPHY</div><h2>一家のこだわり</h2><div class="lead">大切なひとときを、心ほどけるおいしさとともに。</div></div>
+        <div class="story-grid">
+          <div class="photo photo-one" role="img" aria-label="料理のイメージ写真"></div>
+          <div class="copy"><h3>素材を味わう、贅沢なひととき。</h3><p>しゃぶしゃぶの美味しさを引き立てる、素材選びと丁寧なご提供。一枚一枚のお肉、旬の野菜、だしの味わいをゆっくりとお楽しみください。</p><p>※食材や産地などの具体的なこだわりは、実際の店舗情報に合わせて掲載してください。</p></div>
+        </div>
+        <div class="feature-grid" style="margin-top:58px">
+          <div class="feature"><div class="num">01</div><h3>厳選食材</h3><p>素材の魅力を大切にしたお料理。</p></div>
+          <div class="feature"><div class="num">02</div><h3>心地よい空間</h3><p>お食事と会話を楽しむひととき。</p></div>
+          <div class="feature"><div class="num">03</div><h3>心を込めたおもてなし</h3><p>ご来店からお帰りまで丁寧に。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-light" id="menu">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">MENU</div><h2>お品書き</h2><div class="lead">お好みに合わせて、しゃぶしゃぶをお楽しみください。</div></div>
+        <div class="story-grid">
+          <div class="copy"><h3>しゃぶしゃぶコース</h3><p>各種コース・お料理の内容は、店舗にてご案内しております。</p><p>季節や仕入れ状況により内容が変更となる場合がございます。</p><a class="btn" style="color:#80643a" href="#stores">店舗へお問い合わせ</a></div>
+          <div class="photo photo-two"></div>
+        </div>
+        <div class="note" style="color:#665b48">※現在は仮の紹介文です。実際のメニュー名・価格・内容に差し替えてから公開してください。</div>
+      </div>
+    </section>
+
+    <section class="section" id="stores">
+      <div class="wrap">
+        <div class="section-head"><div class="eyebrow">OUR LOCATIONS</div><h2>店舗のご案内</h2><div class="lead">ご利用の店舗をお選びください。</div></div>
+        <div class="stores">
+          <article class="store">
+            <div class="store-photo" role="img" aria-label="錦店の店内イメージ"></div>
+            <div class="store-body"><h3>錦店</h3>
+              <p>住所：〒000-0000 愛知県名古屋市（住所を入力）</p>
+              <p>営業時間：営業時間を入力</p><p>定休日：定休日を入力</p><p>電話：000-0000-0000</p>
+              <div class="store-actions"><a class="btn" href="tel:0000000000">電話で予約</a><a class="btn" href="https://www.google.com/maps" target="_blank" rel="noopener">地図を見る</a><a class="btn" href="#" target="_blank" rel="noopener">ネット予約</a></div>
+            </div>
+          </article>
+          <article class="store">
+            <div class="store-photo" role="img" aria-label="丸の内店の店内イメージ"></div>
+            <div class="store-body"><h3>丸の内店</h3>
+              <p>住所：〒000-0000 愛知県名古屋市（住所を入力）</p>
+              <p>営業時間：営業時間を入力</p><p>定休日：定休日を入力</p><p>電話：000-0000-0000</p>
+              <div class="store-actions"><a class="btn" href="tel:0000000000">電話で予約</a><a class="btn" href="https://www.google.com/maps" target="_blank" rel="noopener">地図を見る</a><a class="btn" href="#" target="_blank" rel="noopener">ネット予約</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reservation" id="reservation">
+      <div class="wrap">
+        <div class="eyebrow">RESERVATION</div><h2>ご予約・お問い合わせ</h2>
+        <p>ご予約は各店舗までお気軽にお問い合わせください。</p>
+        <a class="btn" href="#stores">錦店・丸の内店を選ぶ</a>
+        <a class="btn" href="https://line.me/" target="_blank" rel="noopener">LINEでお問い合わせ</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand">一家<small>SHABU SHABU</small></div>
+    <div>錦店 ｜ 丸の内店</div>
+    <div style="margin-top:12px">© 一家しゃぶしゃぶ All Rights Reserved.</div>
+  </footer>
+</body>
+</html>
